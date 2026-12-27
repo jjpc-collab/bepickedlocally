@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be Picked Locally | Be the business Google and AI tools pick</title>
+<meta name="description" content="AI visibility audits, ad scores, and reviews and loyalty tools for UK local businesses. Be Picked Locally is a trading name of JC Growth Consulting Ltd.">
+<style>
+  :root{
+    --ink:#14201c;
+    --muted:#4c5b55;
+    --paper:#f7f5ef;
+    --card:#ffffff;
+    --accent:#0e6b4f;
+    --accent-dark:#0a4f3a;
+    --accent-soft:#e2efe8;
+    --amber:#e8a13a;
+    --line:#ddd8cb;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    font-size:17px;
+  }
+  a{color:var(--accent-dark)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(247,245,239,.96);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav.links{display:flex;gap:18px;flex-wrap:wrap}
+  nav.links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:600}
+  nav.links a:hover{color:var(--accent-dark)}
+  .hero{padding:64px 0 48px}
+  .eyebrow{
+    display:inline-block;background:var(--accent-soft);color:var(--accent-dark);
+    font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px;max-width:18ch}
+  h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
+  h3{font-size:1.15rem;margin:0 0 8px}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:62ch;margin:0 0 28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 22px;border-radius:999px;font-weight:700;
+    text-decoration:none;font-size:1rem;border:2px solid var(--accent);
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--accent-dark)}
+  .btn.ghost:hover{background:var(--accent-soft)}
+  .small{font-size:.9rem;color:var(--muted)}
+  section{padding:48px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;
+  }
+  section.alt .card{background:var(--paper)}
+  .card p{color:var(--muted);margin:0 0 12px}
+  .card p:last-child{margin-bottom:0}
+  .tag{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);
+    padding:4px 10px;border-radius:999px;margin-bottom:14px;
+  }
+  ul.ticks{list-style:none;padding:0;margin:16px 0 0}
+  ul.ticks li{padding-left:28px;position:relative;margin-bottom:10px;color:var(--muted)}
+  ul.ticks li::before{
+    content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;
+    border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);
+    transform:rotate(-45deg);
+  }
+  .disclosure{
+    background:var(--accent-soft);border:1px solid #c4ddd0;border-radius:var(--radius);
+    padding:20px 24px;margin-top:28px;
+  }
+  .disclosure p{margin:0;color:var(--accent-dark)}
+  /* Sample report teaser */
+  .report{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;margin-top:28px;box-shadow:0 12px 32px rgba(20,32,28,.08);
+    max-width:680px;
+  }
+  .report-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+  .report-head strong{font-size:1.05rem}
+  .score{font-weight:800;color:var(--accent-dark)}
+  .finding{background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  .finding p{margin:0;color:var(--muted)}
+  .redacted{margin-bottom:14px}
+  .redacted .label{font-weight:700;font-size:.92rem;margin-bottom:6px}
+  .blur{
+    height:44px;border-radius:10px;
+    background:repeating-linear-gradient(90deg,#cfd8d2 0 46px,#e4eae6 46px 92px);
+    filter:blur(1px);opacity:.85;
+    display:flex;align-items:center;padding:0 14px;
+    font-size:.85rem;font-weight:700;color:#5a6a62;letter-spacing:.04em;
+  }
+  /* Pricing */
+  .price{font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .price-note{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+  .to-confirm{
+    display:inline-block;background:#fdf0dc;color:#8a5a12;font-weight:700;
+    font-size:.8rem;padding:4px 10px;border-radius:999px;margin-bottom:12px;
+  }
+  /* Form placeholder */
+  form.contact{display:grid;gap:14px;max-width:560px;margin-top:24px}
+  label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+  input,textarea{
+    font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
+    background:#fff;color:var(--ink);width:100%;
+  }
+  textarea{min-height:120px;resize:vertical}
+  button.btn{cursor:pointer;font:inherit}
+  footer{background:var(--ink);color:#cfd8d2;padding:48px 0 40px;margin-top:0}
+  footer a{color:#fff}
+  footer h3{color:#fff}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+  .legal{border-top:1px solid #2c3a34;margin-top:36px;padding-top:20px;font-size:.9rem}
+  .legal p{margin:0 0 8px}
+  @media (max-width:640px){
+    nav.links{display:none}
+    .hero{padding:44px 0 36px}
+    section{padding:36px 0}
+    .btn{width:100%;text-align:center}
+    .cta-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Be Picked <span>Locally</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#ai-visibility">AI visibility</a>
+      <a href="#score-your-ad">Score Your Ad</a>
+      <a href="#tools">Reviews and loyalty</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <span class="eyebrow">For UK local businesses</span>
+    <h1>Be the business Google and AI tools pick.</h1>
+    <p class="lead">When someone asks ChatGPT, Gemini or Google for the best place near them, one business gets named and the rest get skipped. Be Picked Locally checks what those tools say about you, scores the ads you run, and helps you collect the reviews and repeat visits that get you picked more often.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#contact">Ask for a free snapshot</a>
+      <a class="btn ghost" href="#sample">See a sample report</a>
+    </div>
+    <p class="small" style="margin-top:16px">Free snapshot first. No contract, no obligation, and no guarantee is made that any fix will get you recommended. The promise is accurate, consistent information that AI tools and Google can cite, checked and monitored.</p>
+  </div>
+
+  <section class="alt" id="ai-visibility">
+    <div class="wrap">
+      <span class="tag">AI visibility audit</span>
+      <h2>What do AI tools say about your business?</h2>
+      <p class="lead">We ask the questions your customers ask, such as best service in your town, service near your postcode area, and is your business any good, across ChatGPT, Gemini, Perplexity, Copilot and Google AI results where available. Then we check the answers against your website, your Google Business Profile and Companies House.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Named, or skipped?</h3>
+          <p>We record whether your business is named, where it appears, and which competitors get named instead of you, prompt by prompt, with the date checked.</p>
+        </div>
+        <div class="card">
+          <h3>Wrong facts, quoted in full</h3>
+          <p>Wrong opening hours, address, phone number, services or prices get quoted exactly as the AI tool gave them, next to the correct fact, so you can see what customers are being told.</p>
+        </div>
+        <div class="card">
+          <h3>A fix list you can act on</h3>
+          <p>Google Business Profile, website information, consistent name, address and phone across UK directories, review profile, and content that answers the prompts customers actually ask, in priority order.</p>
+        </div>
+      </div>
+      <ul class="ticks">
+        <li>Free snapshot: five prompts on one page, showing where you appear and any wrong facts found.</li>
+        <li>Paid report: the full prompt set, competitor comparison, wrong fact log and prioritised fix list.</li>
+        <li>Monthly monitoring: the same prompt set re-run each month, with changes reported.</li>
+      </ul>
+      <p class="small" style="margin-top:18px">AI answers vary by tool, day, location and phrasing. Findings are a dated snapshot, never a ranking, and no outcome is guaranteed.</p>
+    </div>
+  </section>
+
+  <section id="score-your-ad">
+    <div class="wrap">
+      <span class="tag">Score Your Ad</span>
+      <h2>Your ad, scored out of 100, with the fixes in order.</h2>
+      <p class="lead">We look at one of your live Facebook, Instagram, Google or TikTok ads and score the hook, the offer, the proof, the creative and the page it sends people to. You get the headline score free, and the full report shows each fix in priority order with example copy.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Free score</h3>
+          <p>Headline marks for one named live ad. No call needed, and no spend or performance claims, because UK ad libraries do not publish your spend or results.</p>
+        </div>
+        <div class="card">
+          <h3>Full report</h3>
+          <p>Every fix in priority order, landing page checks for offer match, review proof, booking or checkout friction and email capture.</p>
+        </div>
+        <div class="card">
+          <h3>Self-serve extras</h3>
+          <p>A checklist, a customer acquisition cost calculator and a test plan are available as one-off downloads if you want to do the work yourself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="tools">
+    <div class="wrap">
+      <span class="tag">Reviews and loyalty partner tools</span>
+      <h2>Turn happy customers into reviews and repeat visits.</h2>
+      <p class="lead">Review rating and volume feed both Google results and AI recommendations. Two partner tools fix the capture side, each with a free trial, each billed by the vendor, and you can take one without the other.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Review capture</h3>
+          <p>A QR code at the till or on the table that turns happy customers into Google reviews, instead of hoping they remember later. The vendor demos, sets up and supports it.</p>
+        </div>
+        <div class="card">
+          <h3>Loyalty in the wallet</h3>
+          <p>A loyalty card that lives in Apple Wallet and Google Wallet instead of on paper that gets lost. The vendor demos, sets up and supports it.</p>
+        </div>
+      </div>
+      <div class="disclosure">
+        <p><strong>Partner disclosure:</strong> Be Picked Locally is a partner for these tools and is paid commission by the vendor if you sign up. It does not change your price. Prices, trial terms and billing are set by each vendor and confirmed with you before anything starts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <span class="tag">Sample report</span>
+      <h2>See what a report looks like before you pay for one.</h2>
+      <p class="lead">The free snapshot shows the headline score and one or two exact findings in full. The paid report holds the rest. Below is the format only, with placeholder text, not a real client and not real results.</p>
+
+      <div class="report" aria-label="Illustrative sample report format">
+        <div class="report-head">
+          <strong>AI visibility snapshot: [Your business], [Your town]</strong>
+          <span class="score">Named in [X] of 5 prompts</span>
+        </div>
+        <div class="finding">
+          <p><strong>Finding shown in full:</strong> one exact quote from an AI tool, the prompt that produced it, the date checked, and the correct fact from your Google profile or website.</p>
+        </div>
+        <div class="redacted">
+          <div class="label">Full prompt set across ChatGPT, Gemini and Perplexity</div>
+          <div class="blur">In the paid report</div>
+        </div>
+        <div class="redacted">
+          <div class="label">Competitor comparison, who gets named instead of you</div>
+          <div class="blur">In the paid report</div>
+        </div>
+        <div class="redacted">
+          <div class="label">Every wrong fact found, with sources</div>
+          <div class="blur">In the paid report</div>
+        </div>
+        <div class="redacted">
+          <div class="label">Prioritised fix list, with copy and profile changes</div>
+          <div class="blur">In the paid report</div>
+        </div>
+        <p class="small">Every section shown above exists in the real report. Nothing is blurred to imply a finding that is not there, and anything safety, legal or compliance related found in an audit is told to you plainly and free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="pricing">
+    <div class="wrap">
+      <span class="tag">Pricing</span>
+      <h2>Simple prices. No long contract.</h2>
+      <p class="lead">Free snapshot first, then fixed prices. Prices shown are the full price. JC Growth Consulting Ltd is not currently VAT registered, so no VAT is added. Any recurring cost and cancel terms are stated before you agree to them.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>AI visibility report</h3>
+          <p class="price">£149</p>
+          <p class="price-note">One-off. Free five-prompt snapshot first.</p>
+          <p>Full prompt set, competitor comparison, wrong fact log and prioritised fix list.</p>
+        </div>
+        <div class="card">
+          <h3>Monthly monitoring</h3>
+          <p class="price">£99<span style="font-size:1rem"> a month</span></p>
+          <p class="price-note">1 location. £179 for 2 to 3 locations, £249 for 4 to 5. Cancel anytime.</p>
+          <p>The same prompt set re-run monthly, changes reported, fixes made within an agreed scope.</p>
+        </div>
+        <div class="card">
+          <h3>Score Your Ad report</h3>
+          <p class="price">£49</p>
+          <p class="price-note">One-off. Free headline score first.</p>
+          <p>One live ad scored out of 100, fixes in priority order with example copy.</p>
+        </div>
+        <div class="card">
+          <h3>Website setup</h3>
+          <p class="price">From £299</p>
+          <p class="price-note">One-off setup fee, quoted in writing first.</p>
+          <p>For businesses with no website. We build a five-page site in your own builder account, linked to your Google profile, with review QR and booking or contact form. You own the domain and account, builder fees are separate, and 30 days of small fixes are included.</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:20px">Partner tools such as review capture and loyalty are priced and billed by their vendors, with free trials where the vendor offers them. Be Picked Locally is paid commission by the vendor if you sign up, at no extra cost to you.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <span class="tag">About</span>
+      <h2>Run by Jake, backed by JC Growth Consulting Ltd.</h2>
+      <p class="lead">Be Picked Locally helps UK local businesses get found and chosen on Google and in AI answers. It sits alongside Score Your Ad, which scores live ads and shows the fixes in order. Work is done remotely, findings are checked against public sources and dated, and you approve anything that goes out in your name.</p>
+      <p>Be Picked Locally is a trading name of JC Growth Consulting Ltd, company number 17653263. Registered office: Unit A, 82 James Carter Road, Mildenhall IP28 7DE.</p>
+      <p class="small">No testimonials are shown on this site yet, because none have been collected. No results are claimed for any client.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="contact">
+    <div class="wrap">
+      <span class="tag">Contact</span>
+      <h2>Ask for your free snapshot.</h2>
+      <p class="lead">Tell us your business name, town and website or Google profile, and whether you want the AI visibility snapshot, a free ad score, or both. We reply by email.</p>
+      <!-- Placeholder form: opens the visitor's email app. Replace with a real form handler before launch. -->
+      <form class="contact" action="mailto:hello@bepickedlocally.co.uk" method="post" enctype="text/plain">
+        <label>Your name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>Business name and town
+          <input type="text" name="business" required>
+        </label>
+        <label>Website or Google profile link
+          <input type="url" name="website" placeholder="https://">
+        </label>
+        <label>What would you like?
+          <textarea name="message" placeholder="Free AI visibility snapshot, free ad score, or both"></textarea>
+        </label>
+        <button class="btn primary" type="submit">Email hello@bepickedlocally.co.uk</button>
+      </form>
+      <p class="small" style="margin-top:16px">Prefer plain email? Write to <a href="mailto:hello@bepickedlocally.co.uk">hello@bepickedlocally.co.uk</a>.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy</h2>
+      
+      <p>Be Picked Locally is a trading name of JC Growth Consulting Ltd, company number 17653263, registered office Unit A, 82 James Carter Road, Mildenhall IP28 7DE. We are the controller of personal data described here.</p>
+      <p>What we collect: contact details you send us, such as your name, business name, email address and website; business information from public sources such as your website, Google Business Profile, Companies House and UK directories; and records of emails we send and replies we receive.</p>
+      <p>Why we use it: to prepare audits and snapshots you ask for, to reply to enquiries, to send relevant business information to UK limited companies and LLPs where we have a lawful basis, normally legitimate interests, and to keep suppression records so opt-outs are honoured across every campaign.</p>
+      <p>Sharing: if you ask us to register a partner tool trial or book a vendor demo, we pass the details needed for that to the vendor, and the vendor becomes responsible for its own service and billing. We do not sell personal data. We do not use bought lists.</p>
+      <p>Keeping data: enquiry and audit records are kept only as long as needed for the work and for legal and accounting reasons. Suppression records are kept so we do not contact you again.</p>
+      <p>Your rights: you can ask for access to your personal data, correction, deletion, restriction, or object to marketing at any time by emailing <a href="mailto:hello@bepickedlocally.co.uk">hello@bepickedlocally.co.uk</a>. You can also complain to the Information Commissioner's Office.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="terms">
+    <div class="wrap">
+      <h2>Terms</h2>
+      
+      <p>Be Picked Locally is a trading name of JC Growth Consulting Ltd, company number 17653263. Audits, snapshots, ad scores and reports are information services based on public sources checked on the date stated. AI answers and search results change over time, so findings are a snapshot, not a ranking.</p>
+      <p>No guarantee is made that any fix will get your business recommended by Google or any AI tool, increase reviews, sales or bookings, or achieve legal or regulatory compliance. You remain responsible for your own website, profiles, advertising and legal obligations.</p>
+      <p>Prices on this site are the full price at the time shown. JC Growth Consulting Ltd is not currently VAT registered, so no VAT is added. The scope, any recurring cost and cancel terms that apply to you are confirmed in writing before you buy. Partner tools are supplied, billed and supported by their vendors under their own terms. Be Picked Locally is paid commission by the vendor if you sign up, at no extra cost to you.</p>
+      <p>Reports are for your business use. Please do not publish scores or findings about other businesses without checking they are still current.</p>
+    </div>
+  </section>
+
+  <section id="opt-out">
+    <div class="wrap">
+      <h2>Opt out</h2>
+      <p class="lead">Do not want emails from us? Reply no to any email we sent, or email <a href="mailto:hello@bepickedlocally.co.uk?subject=Opt%20out">hello@bepickedlocally.co.uk</a> with the subject Opt out.</p>
+      <p>We add your address and business to a suppression list shared across all our campaigns and mailboxes, and we do not email you again. Opting out of marketing does not affect any service you have bought from us or from a partner vendor, which you cancel with the supplier named in your agreement.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Be Picked Locally</h3>
+        <p>AI visibility audits, ad scores, and reviews and loyalty tools for UK local businesses.</p>
+        <p><a href="mailto:hello@bepickedlocally.co.uk">hello@bepickedlocally.co.uk</a></p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <p><a href="#ai-visibility">AI visibility audit</a><br>
+        <a href="#score-your-ad">Score Your Ad</a><br>
+        <a href="#tools">Reviews and loyalty</a><br>
+        <a href="#sample">Sample report</a><br>
+        <a href="#pricing">Pricing</a></p>
+      </div>
+      <div>
+        <h3>Small print</h3>
+        <p><a href="#privacy">Privacy</a><br>
+        <a href="#terms">Terms</a><br>
+        <a href="#opt-out">Opt out</a><br>
+        <a href="#about">About</a><br>
+        <a href="#contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Be Picked Locally is a trading name of JC Growth Consulting Ltd, company number 17653263. Registered office: Unit A, 82 James Carter Road, Mildenhall IP28 7DE.</p>
+      <p>Partner disclosure: Be Picked Locally is a partner for the review and loyalty tools mentioned on this site and is paid commission by the vendor if you sign up. Your price is the same.</p>
+      
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
