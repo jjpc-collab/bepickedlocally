@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://bepickedlocally.co.uk/">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action mailto:; base-uri 'self'; frame-ancestors 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://web3forms.com https://js.hcaptcha.com https://*.hcaptcha.com https://static.cloudflareinsights.com; style-src 'unsafe-inline' https://*.hcaptcha.com; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.hcaptcha.com; frame-src https://*.hcaptcha.com; form-action https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'; object-src 'none'">
 <meta name="theme-color" content="#0e6b4f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Be Picked Locally">
@@ -376,22 +376,32 @@
       <span class="tag">Contact</span>
       <h2>Ask for your free snapshot.</h2>
       <p class="lead">Tell us your business name, town and website or Google profile, and whether you want the AI visibility snapshot, a free ad score, or both. We reply by email.</p>
-      <p class="small">This form opens your email app with the message filled in. Nothing is sent to a form service and no account is needed. You can check and edit the email before sending. We use what you send only to reply and prepare your snapshot, as set out in the privacy section below.</p>
-      <form class="contact" action="mailto:hello@bepickedlocally.co.uk?subject=Free%20snapshot%20request%20from%20bepickedlocally.co.uk" method="post" enctype="text/plain">
+      <p class="small">Send the form and we reply by email. Submissions are processed by Web3Forms and emailed to hello@bepickedlocallyhq.co.uk. We use what you send only to reply and prepare your snapshot, as set out in the privacy section below.</p>
+      <form class="contact" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="57b0da64-7172-49e3-affc-abda51b8c9c3">
+        <input type="hidden" name="subject" value="New Be Picked Locally enquiry">
+        <input type="hidden" name="from_name" value="Be Picked Locally website">
+        <input type="hidden" name="redirect" value="https://bepickedlocally.co.uk/thanks.html">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Your name
-          <input type="text" name="Your name" autocomplete="name" required>
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>Your email
+          <input type="email" name="email" autocomplete="email" required>
         </label>
         <label>Business name and town
-          <input type="text" name="Business name and town" autocomplete="organization" required>
+          <input type="text" name="business" autocomplete="organization" required>
         </label>
         <label>Website or Google profile link
-          <input type="url" name="Website or Google profile" inputmode="url" autocomplete="url" placeholder="https://">
+          <input type="url" name="website" inputmode="url" autocomplete="url" placeholder="https://">
         </label>
         <label>What would you like?
-          <textarea name="What I would like" placeholder="Free AI visibility snapshot, free ad score, or both"></textarea>
+          <textarea name="message" placeholder="Free AI visibility snapshot, free ad score, or both" required></textarea>
         </label>
-        <button class="btn primary" type="submit">Email hello@bepickedlocally.co.uk</button>
+        <div class="h-captcha" data-captcha="true"></div>
+        <button class="btn primary" type="submit">Ask for my free snapshot</button>
       </form>
+      <script src="https://web3forms.com/client/script.js" async defer></script>
       <p class="small" style="margin-top:16px">Prefer plain email? Write to <a href="mailto:hello@bepickedlocally.co.uk">hello@bepickedlocally.co.uk</a>.</p>
     </div>
   </section>
@@ -405,7 +415,7 @@
       <p>Why we use it: to prepare audits and snapshots you ask for, to reply to enquiries, to send relevant business information to UK limited companies and LLPs where we have a lawful basis, normally legitimate interests, and to keep suppression records so opt-outs are honoured across every campaign.</p>
       <p>Sharing: if you ask us to register a partner tool trial or book a vendor demo, we pass the details needed for that to the vendor, and the vendor becomes responsible for its own service and billing. We do not sell personal data. We do not use bought lists.</p>
       <p>Keeping data: enquiry and audit records are kept only as long as needed for the work and for legal and accounting reasons. Suppression records are kept so we do not contact you again.</p>
-      <p>Cookies and tracking: this website sets no cookies, runs no analytics and loads no external scripts, fonts or trackers.</p>
+      <p>Cookies and tracking: this website sets no cookies. We use Cloudflare Web Analytics, which is cookieless and does not track individual visitors, to count page views. The contact form is processed by Web3Forms, which emails submissions to hello@bepickedlocallyhq.co.uk and uses hCaptcha to block spam. No advertising trackers or external fonts are loaded.</p>
       <p>Your rights: you can ask for access to your personal data, correction, deletion, restriction, or object to marketing at any time by emailing <a href="mailto:hello@bepickedlocally.co.uk">hello@bepickedlocally.co.uk</a>. You can also complain to the Information Commissioner's Office.</p>
     </div>
   </section>
@@ -464,5 +474,6 @@
   </div>
 </footer>
 
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "75050760758f44d6bb00a82212e82c58"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
